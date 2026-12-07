@@ -23,7 +23,8 @@
   const initialLang = root.lang;
   const storedLang = client.studio ? null : preference('language');
   const storedTheme = preference('theme');
-  let lang = Object.hasOwn(translations, storedLang) ? storedLang : initialLang;
+  const explicitLang = !client.localPreview && !client.studio ? location.pathname.match(/\/(fr|ar|en)\/(?:index\.html)?$/)?.[1] : null;
+  let lang = explicitLang || (Object.hasOwn(translations, storedLang) ? storedLang : initialLang);
   let theme = client.themes.includes(storedTheme) ? storedTheme : 'ivoire';
   const t = key => translations[lang][key];
   const metadata = {
@@ -78,7 +79,7 @@
     for (const el of all('[data-lang]')) el.setAttribute('aria-pressed', String(el.dataset.lang === lang));
     for (const element of all('[data-day]')) element.textContent = t('days')[Number(element.dataset.day)];
     for (const media of all('[data-media-alt]')) media.setAttribute(media.tagName === 'IMG' ? 'alt' : 'aria-label', t('mediaCaption'));
-    const localizedURL = new URL(lang === 'fr' ? './' : lang + '/', client.publicURL).href;
+    const localizedURL = new URL(lang === 'ar' ? './' : lang + '/', client.publicURL).href;
     document.querySelector('link[rel=canonical]').href = localizedURL;
     document.querySelector('meta[property="og:url"]').content = localizedURL;
     document.querySelector('meta[property="og:image:alt"]').content = t('cardTitle');
@@ -217,7 +218,7 @@
 
   const shareDialog = byId('share-dialog');
   const copyDialog = byId('copy-dialog');
-  const urlForLanguage = () => new URL(lang === 'fr' ? './' : lang + '/', client.publicURL).href;
+  const urlForLanguage = () => new URL(lang === 'ar' ? './' : lang + '/', client.publicURL).href;
   const publishedLocation = new URL(client.publicURL);
   const isPublic = !client.localPreview && location.origin === publishedLocation.origin &&
     location.pathname.startsWith(publishedLocation.pathname);
@@ -297,8 +298,9 @@
   const attention = all('[data-attention]');
   const byAttention = Object.fromEntries(attention.map(el => [el.dataset.attention, el]));
   const priorities = [
+    { group: 'save', ids: ['save'] },
     { group: 'review', ids: ['reviewbottom'] },
-    { group: 'save', ids: ['savehero', 'save'] },
+    { group: 'save', ids: ['savehero'] },
     { group: 'review', ids: ['reviewhero'] },
     { group: 'call', ids: ['callhero', 'call'] },
     { group: 'whatsapp', ids: ['whatsapphero', 'whatsapp'] }
@@ -344,7 +346,7 @@
       if (!el) continue;
       const id = el.dataset.attention;
       // Hero/dock duplicates share a cadence. The final invitation has its own context.
-      const cycle = id === 'reviewbottom' ? id : group;
+      const cycle = ['reviewbottom', 'save', 'savehero'].includes(id) ? id : group;
       const due = Math.max(idleAt, lastCue + spacing, (lastForCue.get(cycle) ?? -Infinity) + repeatDelay);
       if (!next || due < next.due) next = { el, due, cycle };
     }

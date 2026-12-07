@@ -661,3 +661,25 @@ body{background:radial-gradient(ellipse at 50% 2%,#fff3ad,transparent 32rem),#f5
 :root[data-theme=noir] .contact .number {color:#f7d66b;}
 :root[data-theme=noir] .furniture-stage {background:radial-gradient(ellipse at 50% 54%,#fffdf1 0%,#f9f2db 70%,#d9bc63 100%);border:1px solid #b49a50;border-radius:22px;box-shadow:0 5px 17px #0005;}
 :root[data-theme=noir] .hero-address .icon {color:var(--accent);}
+
+/* V1.4.5 — lecture premium et raccourcis mobiles; aucune modification des cartes. */
+:root { --editorial: 'Avenir Next','Segoe UI','Helvetica Neue',Arial,sans-serif; }
+:root[lang=ar] { --editorial: 'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif; }
+.hero .hero-intro,.hero-copy > .hero-address,.contact address,.reputation p,.card-module p,.optional .section-heading p:not(.section-name),.art-note,.client-media figcaption,#card-side {font-family:var(--editorial);font-weight:500;letter-spacing:0;line-height:1.6;}
+.contact h2,.card-module h2,.reputation h2,.optional .section-heading h2,.optional summary > span[data-i18n] {font-family:var(--editorial);font-weight:600;letter-spacing:-.012em;line-height:1.4;color:var(--ink);}
+.contact .number {font-weight:600;letter-spacing:.025em;}
+.hero-copy > .hero-address,.contact address,.reputation p,#card-side {color:var(--ink);}
+:root[lang=ar] :is(.hero-intro,.hero-address,.contact address,.reputation p,.art-note,#card-side) {font-weight:500;line-height:1.75;letter-spacing:0;}
+:root[lang=ar] :is(.contact h2,.card-module h2,.reputation h2,.optional .section-heading h2,.optional summary > span[data-i18n]) {font-weight:600;letter-spacing:0;line-height:1.65;}
+.dock {grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;}
+.dock a {min-width:0;min-height:53px;padding-inline:2px;font-size:clamp(.62rem,2.8vw,.72rem);}
+.dock a > span:not(.signal-light) {white-space:nowrap;}
+.dock .dock-whatsapp .icon {color:#168849;}
+:root[data-theme=noir] .dock .dock-whatsapp .icon {color:#65dfa0;}
+.dock .dock-primary[data-light-signal] {position:relative;isolation:isolate;overflow:hidden;animation:dock-signal-rim 1.8s ease-in-out both;}
+.dock .dock-primary[data-light-signal] > .signal-light {inset:1px;z-index:0;}
+.dock .dock-primary[data-light-signal] .signal-light::before {background:linear-gradient(90deg,transparent 12%,#fff9ca70 31%,#fff 47%,#fff9c7 56%,transparent 82%);}
+.dock .dock-primary[data-light-signal] .signal-light::after {background:radial-gradient(ellipse at 50% 100%,#fffef0 0%,#fff5ae99 28%,transparent 70%);}
+@keyframes dock-signal-rim {0%,100%{box-shadow:0 2px var(--edge);}38%,66%{box-shadow:inset 0 0 0 2px #fffdf0,0 2px var(--edge),0 0 14px #ffcf2799;}}
+@media(max-width:345px){.dock{gap:3px;padding-inline:5px}.dock a{font-size:.62rem}.dock .icon{width:19px;height:19px}}
+@media(prefers-reduced-motion:reduce){.dock .dock-primary[data-light-signal]{animation:none!important;}}
