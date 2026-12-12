@@ -1,0 +1,70 @@
+/* Crystal Living B×C — localized hero, functional original NFC above an independent display plinth. */
+#maison.hero{display:block;padding-block-start:8px;}
+#maison .cp-hero-experience{padding:0;display:block;position:relative;isolation:isolate;border:1px solid #c4a259;border-radius:27px;overflow:hidden;background:#f8f5eb;box-shadow:0 12px 32px #42340f26,inset 0 0 0 2px #fff8;}
+#maison .cp-hero-experience::before,#maison .cp-hero-experience::after{display:none;}
+#maison .cp-hero-scene{position:relative;isolation:isolate;overflow:hidden;padding:24px 16px 0;background:radial-gradient(ellipse at 12% 12%,#44423b 0,transparent 55%),linear-gradient(140deg,#08090b,#17191b 70%,#333025);color:#fff;text-align:center;}
+#maison .cp-hero-scene::before{content:"";position:absolute;z-index:-1;inset:-95px -135px auto auto;width:290px;height:480px;border-radius:50%;transform:rotate(30deg);border:9px solid #ffe279;box-shadow:0 0 0 2px #c99b16,0 0 0 19px #e7c55f33,0 0 0 34px #f8f4dcce,0 0 0 36px #ffdc38,0 0 32px #d9ac3480;pointer-events:none;}
+#maison .cp-hero-scene::after{content:"";position:absolute;z-index:-1;left:-70px;top:-60px;width:210px;height:180px;background:url('assets/crystal-living/facet.svg') center/contain no-repeat;opacity:.88;transform:rotate(13deg);pointer-events:none;}
+#maison .cp-hero-scene .atelier-ambient{opacity:.16;pointer-events:none;z-index:-1;}
+#maison .cp-hero-scene .signature{margin:0 0 15px;display:flex;align-items:center;flex-direction:column;gap:8px;position:relative;}
+#maison .cp-hero-scene .signature-logo{width:clamp(105px,29vw,140px);mix-blend-mode:normal;filter:drop-shadow(0 4px 8px #0009) drop-shadow(0 0 10px #ffdc383d);}
+#maison .cp-hero-scene .brand-text{color:#fff;font:italic 700 clamp(1.32rem,5.7vw,2.05rem)/1.25 Georgia,serif;white-space:normal;display:block;max-width:100%;text-shadow:0 3px 8px #0009;}
+#maison .cp-hero-scene .brand-text::before,#maison .cp-hero-scene .brand-text::after{display:none;}
+#maison .cp-hero-title{margin:18px 0 6px;color:#ffdc38;font:650 clamp(1.6rem,6.5vw,2.3rem)/1.25 var(--editorial);letter-spacing:0;text-wrap:balance;}
+#maison .cp-hero-scene .hero-intro{font-size:.87rem;line-height:1.65;color:#f9f7ee;max-width:36ch;margin:0 auto 16px;text-shadow:0 1px 3px #000;}
+#maison .cp-hero-furniture{position:relative;margin:0 -16px;isolation:isolate;overflow:hidden;background:#17191b;}
+#maison .cp-hero-furniture img{display:block;width:100%;height:auto;aspect-ratio:1.42;object-fit:cover;object-position:center;mask-image:linear-gradient(transparent 0,#000 19%,#000 83%,#000a 100%);}
+#maison .cp-hero-furniture::after{content:"";position:absolute;inset:0;border-bottom:2px solid #ffdc38;background:linear-gradient(0deg,#191813 0%,transparent 26%);pointer-events:none;}
+#maison .cp-hero-furniture .art-note{position:absolute;z-index:1;bottom:10px;inset-inline:12px;color:#fff;font-size:.68rem;text-align:start;margin:0;text-shadow:0 1px 3px #000;}
+#maison #carte.card-module{max-width:none;padding:15px 12px 20px;background:radial-gradient(ellipse at 50% 53%,#b3974b77,transparent 52%),linear-gradient(180deg,#191813,#29271e 42%,#40371e 69%,#1c1d20 100%);color:#fff;border:0;border-radius:0;position:relative;overflow:hidden;isolation:isolate;}
+#maison #carte h2{color:#fff9e7;font-size:1rem;line-height:1.4;margin:0 0 10px;font-weight:600;}
+#maison .cp-card-plinth{position:relative;isolation:isolate;padding:3px 0 40px;}
+#maison .cp-card-plinth::before{content:"";position:absolute;inset:8% 0 0;background:radial-gradient(ellipse at 50% 75%,#ffdc3850,transparent 58%);pointer-events:none;z-index:-1;}
+#maison #carte .card-stage{width:min(87%,335px);margin:0 auto;z-index:2;filter:drop-shadow(0 10px 12px #0007);}
+#maison .cp-podium-art{width:100%;height:auto;position:absolute;left:0;bottom:0;z-index:0;pointer-events:none;}
+#maison #carte #card-side{color:#f8f6ef;font-size:.78rem;margin:4px 0 10px;}
+#maison #carte .card-actions .press{flex:1 1 44%;min-width:0;font-size:.82rem;}
+#maison .cp-hero-contact-surface{padding:15px 11px 12px;background:linear-gradient(145deg,#fff,#f3f0e6);color:#171717;border-top:2px solid #e6ca79;}
+#maison .cp-hero-contact-surface .hero-actions{margin-top:0;}
+#maison .cp-hero-contact-surface .hero-address{margin:10px 0 0;font-size:.78rem;color:#36332a;}
+:root[data-theme=noir] #maison .cp-hero-experience{background:#21242a;border-color:#9f843a;box-shadow:0 12px 28px #0008;}
+:root[data-theme=noir] #maison .cp-hero-contact-surface{background:linear-gradient(145deg,#34373d,#1c1e22);color:#f8f6ef;}
+:root[data-theme=noir] #maison .cp-hero-contact-surface .hero-address{color:#f8f6ef;}
+/* B×C gallery: 3 + 2 sculpted objects, compact architectural display; preserve original tab semantics. */
+#inspiration.cp-habitat-studio #edition-tabs.signature-selector{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 7px;}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection{grid-column:span 2;min-height:119px;padding:6px 3px 9px;border-radius:19px;box-shadow:0 4px 0 #af8c27,0 7px 10px #201a161d,inset 0 0 0 2px #fff8;}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection:nth-last-child(-n+2){grid-column:span 3;min-height:111px;flex-direction:column;gap:4px;}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection:last-child .cp-collection-art{width:100%;height:71px;}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection .cp-collection-art{height:71px;position:relative;isolation:isolate;}
+#inspiration.cp-habitat-studio .cp-collection-art::before{content:"";position:absolute;z-index:-1;left:9%;right:9%;bottom:0;height:22px;border-radius:50%;background:linear-gradient(#fff,#e5d5a9);border:1px solid #e3c264;box-shadow:0 3px 0 #c8a843,0 6px 8px #0002;}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection .cp-collection-label{font-size:clamp(.70rem,2.9vw,.85rem);overflow-wrap:anywhere;}
+#inspiration.cp-habitat-studio .signature-whatsapp{background:linear-gradient(155deg,#343434,#101113 60%,#272419);color:#fff;border:1px solid #f4d16a;box-shadow:0 4px 0 #aa8015,0 8px 14px #1b17194a,inset 0 1px 2px #fff7;}
+#inspiration.cp-habitat-studio .signature-whatsapp small{color:#c7dfce;}
+/* Project header: contrast, real isometric object; fields retain existing picker behavior. */
+#projet.cp-project-studio .mem-project-head{background:radial-gradient(ellipse at 10% 30%,#6b582f70,transparent 57%),linear-gradient(140deg,#303239,#121316);color:#fff;}
+#projet.cp-project-studio .mem-project-head h2,#projet.cp-project-studio .mem-project-head p:not(.section-name){color:#fff9ed;}
+#projet.cp-project-studio .mem-project-head .section-name{color:#ffdc38;}
+#projet.cp-project-studio .cp-project-illustration{filter:drop-shadow(0 6px 9px #0007);}
+@media(max-width:355px){#maison .cp-hero-scene{padding-top:19px;}#maison .cp-card-plinth{padding-bottom:32px;}#inspiration.cp-habitat-studio .signature-selector>.signature-collection{min-height:109px;}#inspiration.cp-habitat-studio .signature-selector>.signature-collection .cp-collection-art{height:59px;}}
+/* Review corrections: optical accent stays in peripheral space, CTA has a single skin. */
+#maison .cp-hero-scene::before{right:-239px;top:-115px;width:287px;height:510px;transform:rotate(9deg);border-width:7px;box-shadow:0 0 0 2px #c99b16,0 0 0 13px #e7c55f33,0 0 0 25px #f8f4dcbe,0 0 0 27px #ffdc38,0 0 26px #d9ac3450;}
+#maison .cp-hero-scene .signature,#maison .cp-hero-title,#maison .cp-hero-scene .hero-intro{position:relative;z-index:1;}
+#maison .cp-hero-furniture img{mask-image:linear-gradient(transparent 0,#000 16%,#000 83%,#000a 100%);}
+#maison .cp-card-plinth{padding-bottom:52px;}
+#maison #carte .card-stage{width:min(84%,335px);}
+#maison .cp-podium-art{width:100%;bottom:0;}
+#inspiration.cp-habitat-studio.signature-showroom a.signature-whatsapp{grid-template-columns:36px minmax(0,1fr) 31px;background:linear-gradient(155deg,#383a3d,#101113 58%,#272419);color:#fff;border:1px solid #f4d16a;border-radius:27px;box-shadow:0 4px 0 #aa8015,0 8px 14px #1b17194a,inset 0 1px 2px #fff7;}
+#inspiration.cp-habitat-studio.signature-showroom a.signature-whatsapp::before{content:none;display:none;}
+#inspiration.cp-habitat-studio.signature-showroom a.signature-whatsapp .signature-whatsapp-copy>span{color:#fff;}
+#inspiration.cp-habitat-studio.signature-showroom a.signature-whatsapp small{color:#d6e9d9;}
+@media(max-width:355px){#maison .cp-hero-scene::before{right:-252px;}#maison .cp-card-plinth{padding-bottom:42px;}}
+#maison .cp-hero-scene::before{right:-279px;top:-114px;opacity:.88;}
+@media(max-width:355px){#maison .cp-hero-scene::before{right:-283px;}}
+
+#maison .cp-branch-identity{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 20px;border:1px solid #d5ad4170;border-radius:14px;background:linear-gradient(145deg,#fff1,#dbb64a12);color:#f5e4ba;font-size:.78rem;position:relative;z-index:2;max-width:100%;line-height:1.45;}
+#maison .cp-branch-name{font:600 1.5rem/1.1 Georgia,serif;color:#fff2cd;letter-spacing:.045em;}
+#maison .cp-hero-furniture img{mask-image:none;aspect-ratio:438/330;object-fit:contain;height:auto;width:100%;}
+#maison .cp-hero-furniture::after{display:none;}
+#maison .cp-hero-furniture .art-note{position:static;text-align:center;margin:0;padding:8px 12px;font-size:.67rem;background:#181715;color:#e8dec3;line-height:1.5;}
+#contact .cp-contact-manager{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 9px;margin:6px 0 9px;font-size:.78rem;line-height:1.45;}
+#contact .cp-contact-manager bdi{font-size:1rem;font-weight:750;}

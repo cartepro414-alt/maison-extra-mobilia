@@ -1,0 +1,206 @@
+/* Maison Extra Mobilia — independent asset-based surfaces, scoped to approved regions. */
+:root{--v4-tile:url('assets/signature-v4/tile-ivory.webp');--v4-header:url('assets/signature-v4/header-ivory.webp');--v4-field:url('assets/signature-v4/input-ivory.webp');--v4-button:url('assets/signature-v4/button-ivory.webp');--v4-solar:url('assets/signature-v4/button-solar.webp');--v4-dark:url('assets/signature-v4/button-graphite.webp');--v4-gold:#ffdc38;--v4-label:#17130e;--v4-paper:#fcf8ef;--v4-panel:#eee4d2;--v4-edge:#c1a36a}
+:root[data-theme=noir]{--v4-tile:url('assets/signature-v4/tile-graphite.webp');--v4-header:url('assets/signature-v4/button-graphite.webp');--v4-field:url('assets/signature-v4/input-graphite.webp');--v4-button:url('assets/signature-v4/button-graphite.webp');--v4-label:#fff8e9;--v4-paper:#242326;--v4-panel:#171719;--v4-edge:#947a40}
+/* Hero: native logo/name stay intact, HD architectural scene only; no substitute NFC card. */
+#maison .cp-hero-scene{background:#171615;position:relative;overflow:hidden;isolation:isolate;padding-bottom:0}
+#maison .cp-hero-scene::before{z-index:0;opacity:.7;pointer-events:none;right:-230px;top:-105px}
+#maison .cp-hero-furniture{margin:0 -16px;position:relative;min-height:0;background:#171615}
+#maison .cp-hero-furniture img{aspect-ratio:4/3;object-fit:cover;object-position:50% 66%;width:100%;height:auto;mask-image:linear-gradient(transparent,#000 15%)}
+#maison .cp-hero-furniture .art-note{font-size:.67rem;color:#e7d8bd;background:#171615}
+#maison .cp-branch-identity{border-radius:24px;background:linear-gradient(135deg,#fff2,#caa44412);box-shadow:inset 0 1px 0 #fff3,0 4px 9px #0004}
+/* optical skins retain real HTML text and input hit areas */
+#inspiration.cp-habitat-studio .signature-gateway{background:var(--v4-header) center/100% 100% no-repeat!important;box-shadow:0 7px 12px #22190f25;border:0!important;min-height:70px;color:var(--v4-label);padding:10px 19px;font-weight:800;font-size:1.02rem}
+#inspiration.cp-habitat-studio .signature-gateway .signature-trailing{background:transparent;box-shadow:none;color:inherit}
+#inspiration.cp-habitat-studio .edition-body{background:var(--v4-paper);border:1px solid var(--v4-edge);border-radius:24px;padding:10px;box-shadow:inset 0 0 0 3px #b4974b20,0 7px 22px #22180d24}
+#inspiration.cp-habitat-studio .signature-editorial{position:relative;z-index:1;margin:0 1px -1px;padding:24px 14px 17px;background:linear-gradient(180deg,#161411,#332818);border-radius:18px 18px 0 0;color:white;text-shadow:0 1px 4px #0007}
+#inspiration.cp-habitat-studio .signature-editorial .edition-title,#inspiration.cp-habitat-studio .signature-editorial p:not(.cp-eyebrow){color:#fff8ec}
+#inspiration.cp-habitat-studio .signature-editorial .cp-eyebrow{color:#ffdc38}
+#inspiration.cp-habitat-studio .signature-editorial+figure.edition-entrance{border-radius:0 0 18px 18px;border:0;margin-bottom:20px;box-shadow:0 5px 0 #bba16b,0 10px 16px #241b1630}
+#inspiration.cp-habitat-studio .edition-entrance img{aspect-ratio:16/9;object-fit:cover}
+#inspiration.cp-habitat-studio #edition-tabs.signature-selector{gap:9px 7px}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection,#inspiration.cp-habitat-studio .signature-selector>.signature-collection:last-child{position:relative;background:var(--v4-tile) center/100% 100% no-repeat!important;border:0;box-shadow:none;min-height:120px;padding:8px 5px 10px;color:var(--v4-label);gap:2px;transition:transform .18s ease,filter .18s ease;isolation:isolate}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection[aria-selected=true]{background:url('assets/signature-v4/tile-solar.webp') center/100% 100% no-repeat!important;color:#201509;filter:drop-shadow(0 3px 4px #ac78002a)}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection::before,#inspiration.cp-habitat-studio .cp-collection-art::before{display:none!important}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection .cp-collection-art{height:76px;width:100%;flex:none}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection .cp-collection-art img{width:94%;height:94%;object-fit:contain;filter:drop-shadow(0 4px 3px #291b1250)}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection .cp-collection-label{font-weight:800;font-size:clamp(.68rem,2.8vw,.85rem);line-height:1.3;max-width:100%;padding:0 3px}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection:active{transform:scale(.97)}
+#inspiration.cp-habitat-studio .edition-panel{background:var(--v4-paper);border:1px solid var(--v4-edge);box-shadow:0 5px 12px #241b1626;border-radius:20px;padding:10px}
+#inspiration.cp-habitat-studio .edition-image{position:relative;border:0;border-radius:18px;padding:8px;background:var(--v4-panel);box-shadow:none;isolation:isolate}
+#inspiration.cp-habitat-studio .edition-image::after{content:'';position:absolute;inset:0;background:url('assets/signature-v4/frame.webp') center/100% 100% no-repeat;pointer-events:none;z-index:1}
+#inspiration.cp-habitat-studio .edition-image img{border-radius:11px;aspect-ratio:4/3;object-fit:cover}
+#inspiration.cp-habitat-studio .edition-zoom{z-index:2}
+#inspiration.cp-habitat-studio .edition-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0}
+#inspiration.cp-habitat-studio .edition-detail-card{display:block;border:1px solid var(--v4-edge);border-radius:14px;padding:4px;background:var(--v4-paper);box-shadow:0 4px 8px #251d161a;overflow:hidden}
+#inspiration.cp-habitat-studio .edition-detail-photo{display:block;overflow:hidden;border-radius:10px;aspect-ratio:4/3}
+#inspiration.cp-habitat-studio .edition-detail-photo img{width:100%;height:100%;object-fit:cover}
+#inspiration.cp-habitat-studio .edition-detail-label{background:none;color:var(--v4-label);padding:7px 3px;font-size:.72rem;font-weight:750;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center}
+#inspiration.cp-habitat-studio.signature-showroom a.signature-whatsapp{background:var(--v4-dark) center/100% 100% no-repeat!important;color:#fff;border:0;min-height:68px;box-shadow:0 4px 8px #261c1640;padding:10px 16px}
+/* Project hero photographic, foreground text and real working form controls. */
+#projet.cp-project-studio .mem-project-layout{background:var(--v4-paper);border:1px solid var(--v4-edge);border-radius:24px;box-shadow:0 8px 18px #261d192b;overflow:hidden}
+#projet.cp-project-studio .mem-project-head{min-height:220px;isolation:isolate;background:#30261e;padding:18px 16px 24px;text-align:start;color:white;overflow:hidden}
+#projet.cp-project-studio .cp-v4-project-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+#projet.cp-project-studio .mem-project-head::before{display:block;background:linear-gradient(to bottom,#201b18c9,#1e1a1570 65%,#1c181626);inset:0;opacity:1;z-index:-1}
+#projet.cp-project-studio .mem-project-head h2{color:white;text-shadow:0 2px 5px #0009;line-height:1.4}
+#projet.cp-project-studio .mem-project-head p:not(.section-name){color:#fff9ea;text-shadow:0 1px 4px #000}
+#projet.cp-project-studio .mem-project-form{background:var(--v4-paper);padding:16px 10px 24px}
+#projet.cp-project-studio .fields{gap:12px 8px}
+#projet.cp-project-studio .fields>.cp-select-field,#projet.cp-project-studio .fields>label{border:1px solid var(--v4-edge);background:var(--v4-paper);border-radius:17px;padding:7px;box-shadow:inset 0 1px 3px #ffffff50,0 4px 9px #21170716}
+#projet.cp-project-studio .fields label{position:relative}
+#projet.cp-project-studio .fields label>span:first-child,#projet.cp-project-studio .fields label>span[data-i18n]{color:var(--v4-label);font-size:.76rem;font-weight:750;line-height:1.3}
+#projet.cp-project-studio .cp-v4-field-icon{width:25px;height:25px;object-fit:contain;vertical-align:middle;margin-inline-end:5px;filter:drop-shadow(0 2px 2px #2b211b29)}
+#projet.cp-project-studio .cp-field-trigger,#projet.cp-project-studio input,#projet.cp-project-studio textarea{background:var(--v4-field) center/100% 100% no-repeat;color:var(--v4-label);border:0;box-shadow:none;min-height:49px;padding:10px 13px;border-radius:12px;max-width:100%}
+#projet.cp-project-studio textarea{background-size:100% 100%;padding:15px}
+#projet.cp-project-studio .cp-field-trigger[data-filled=true]{box-shadow:0 0 0 2px #c8a138}
+#projet.cp-project-studio .cp-field-trigger[aria-invalid=true]{box-shadow:0 0 0 2px #c33838}
+#projet.cp-project-studio .cp-field-trigger>svg:first-child{display:none}
+#projet.cp-project-studio .cp-field-trigger{grid-template-columns:minmax(0,1fr) 13px}
+#projet.cp-project-studio #prepare{background:var(--v4-solar) center/100% 100% no-repeat!important;color:#1b1308;min-height:59px;border:0;box-shadow:0 5px 9px #b48b2730;width:100%;font-weight:800}
+#cp-habitat-picker{background:var(--v4-paper);color:var(--v4-label);border:1px solid var(--v4-edge);border-radius:22px;box-shadow:0 16px 50px #0006}
+#cp-habitat-picker .cp-picker-head{background:var(--v4-dark) center/100% 100% no-repeat;padding:16px;color:#fff}
+#cp-habitat-picker .cp-picker-option{background:var(--v4-button) center/100% 100% no-repeat!important;border:0;color:var(--v4-label);min-height:54px;box-shadow:none;padding:12px 19px}
+#cp-habitat-picker .cp-picker-option[aria-pressed=true]{background:var(--v4-solar) center/100% 100% no-repeat!important;color:#191209}
+#inspiration :focus-visible,#projet :focus-visible,#cp-habitat-picker :focus-visible{outline:3px solid #a96a00;outline-offset:2px}
+@media(max-width:355px){#inspiration.cp-habitat-studio .signature-selector>.signature-collection{min-height:110px}#inspiration.cp-habitat-studio .signature-selector>.signature-collection .cp-collection-art{height:63px}#projet.cp-project-studio .fields{gap:8px 6px}#projet.cp-project-studio .cp-v4-field-icon{width:21px;height:21px}}
+@media(prefers-reduced-motion:reduce){#inspiration .signature-collection{transition:none!important}}
+/* Correct optical frame geometry; preserve the full photo aperture. */
+#inspiration.cp-habitat-studio .edition-image{border:12px solid transparent;border-image:url('assets/signature-v4/frame.webp') 18% 15% 18% 15% stretch;border-radius:15px;padding:0;background:var(--v4-paper);overflow:hidden}
+#inspiration.cp-habitat-studio .edition-image::after{content:none;display:none}
+#inspiration.cp-habitat-studio .edition-image img{border-radius:5px;display:block}
+#inspiration.cp-habitat-studio .v4-showroom-hero{position:relative;isolation:isolate;margin:0 1px 22px;border-radius:18px;overflow:hidden;box-shadow:0 5px 0 #bba16b,0 10px 16px #241b1630}
+#inspiration.cp-habitat-studio .v4-showroom-hero .signature-editorial{position:absolute;inset:0 0 auto;margin:0;background:linear-gradient(180deg,#181511ed,#181511b8 65%,transparent);padding:20px 14px 35px;border-radius:0;z-index:2}
+#inspiration.cp-habitat-studio .v4-showroom-hero .edition-entrance{margin:0;border:0;border-radius:0;box-shadow:none}
+#inspiration.cp-habitat-studio .v4-showroom-hero .edition-entrance img{aspect-ratio:auto;height:clamp(300px,85vw,360px);width:100%;object-fit:cover;object-position:50% 60%}
+#projet.cp-project-studio .fields>.cp-select-field>label{display:flex;align-items:center;gap:4px;min-height:30px;margin-bottom:4px}
+#projet.cp-project-studio .fields>label{display:grid;grid-template-columns:27px minmax(0,1fr);align-items:center;gap:4px}
+#projet.cp-project-studio .fields>label>:is(input,textarea){grid-column:1/-1;width:100%}
+#projet.cp-project-studio .fields>label>span[data-i18n]{display:block;margin:0}
+#projet.cp-project-studio .fields>label .cp-v4-field-icon{margin:0}
+#projet.cp-project-studio .mem-project-head .mem-project-call{background:var(--v4-button) center/100% 100% no-repeat!important;color:var(--v4-label);border:0;box-shadow:none;min-height:49px}
+#projet.cp-project-studio .mem-project-head .mem-project-call::before,#projet.cp-project-studio #prepare::before{display:none!important}
+@media(max-width:355px){#inspiration.cp-habitat-studio .v4-showroom-hero .signature-editorial{padding:14px 9px 30px}#inspiration.cp-habitat-studio .v4-showroom-hero .edition-entrance img{height:315px}}
+
+/* V5: the closed disclosure should not load the skins of its hidden content. */
+#inspiration:not([open]) > :not(summary) {
+  display: none;
+}
+
+/* The gold edge fades into the photograph without changing the hero footprint. */
+#maison .cp-hero-scene {
+  background: radial-gradient(ellipse at 52% 59%, #3c2d19 0%, #171615 69%);
+}
+#maison .cp-hero-scene::before {
+  opacity: .76;
+  mask-image: linear-gradient(#000 34%, transparent 83%);
+}
+#maison .cp-hero-scene::after {
+  z-index: 0;
+  left: -47px;
+  top: -62px;
+  width: 171px;
+  height: 157px;
+  opacity: .84;
+}
+#maison .cp-hero-furniture {
+  background: linear-gradient(#292218, #171615 24%);
+}
+
+/* Continuous rounded crystal edges on both gallery image scales. */
+#inspiration.cp-habitat-studio .v4-showroom-hero {
+  border: 1px solid var(--v4-edge);
+  box-shadow: 0 3px 0 #bba16b, 0 8px 16px #241b1630;
+}
+#inspiration.cp-habitat-studio .edition-image {
+  clip-path: inset(0 round 15px);
+}
+#inspiration.cp-habitat-studio .edition-detail-photo {
+  border: 1px solid var(--v4-edge);
+}
+
+/* The mockup pairs the collection introduction with the large photograph. */
+@media (min-width: 390px) {
+  #inspiration.cp-habitat-studio .edition-panel:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    column-gap: 10px;
+  }
+  #inspiration.cp-habitat-studio .edition-panel .signature-channel {
+    grid-area: 1 / 1;
+    padding: 3px 0 0;
+    margin: 0;
+  }
+  #inspiration.cp-habitat-studio .edition-panel .cp-collection-heading {
+    grid-area: 2 / 1;
+    padding: 0;
+    margin: 4px 0 10px;
+  }
+  #inspiration.cp-habitat-studio .edition-panel .cp-collection-heading h3 {
+    font-size: .98rem;
+  }
+  #inspiration.cp-habitat-studio .edition-panel .cp-collection-heading p {
+    font-size: .76rem;
+  }
+  #inspiration.cp-habitat-studio .edition-panel > .edition-image {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    border-width: 8px;
+  }
+  #inspiration.cp-habitat-studio .edition-panel > :is(.signature-extras, .signature-active-caption) {
+    grid-column: 1 / -1;
+  }
+}
+
+#projet.cp-project-studio .mem-project-head h2::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-block-start: .4rem;
+  border-radius: 2px;
+  background: #ffdc38;
+}
+
+/* Solar light on the existing faceted CTA and selected picker texture. */
+#projet.cp-project-studio #prepare,
+#cp-habitat-picker .cp-picker-option[aria-pressed=true] {
+  background: url('assets/signature-v4/button-solar-v5.webp') center / 100% 100% no-repeat !important;
+}
+:root #cp-habitat-picker .cp-picker-option[aria-pressed=true],
+:root #cp-habitat-picker .cp-picker-option[aria-pressed=true] > span {
+  color: #191209 !important;
+}
+#projet.cp-project-studio .cp-field-trigger svg:last-child {
+  color: #91600b;
+}
+:root[data-theme=noir] #projet.cp-project-studio .cp-field-trigger svg:last-child {
+  color: #ffdf68;
+}
+
+/* Keep the modal veil on low-capability devices without filtering the full page. */
+.cp-lite #cp-habitat-picker::backdrop {
+  background: #0e1015c2;
+  backdrop-filter: none;
+}
+
+/* Use display-sized surface textures on small screens at up to 2× resolution. */
+@media (max-width: 430px) and (max-resolution: 2dppx) {
+  :root {
+    --v4-header: url('assets/signature-v4/header-ivory-768.webp');
+  }
+  #maison .cp-hero-contact-surface .hero-actions .press::before {
+    background-image: url('assets/signature-v4/socle-192.webp');
+  }
+  #maison .cp-hero-contact-surface .hero-actions .save-hero::before,
+  #reputation .press::before {
+    background-image: url('assets/signature-v4/cristal-768.webp');
+  }
+  #maison .cp-hero-contact-surface .hero-actions .review-action::before {
+    background-image: url('assets/signature-v4/porcelaine-768.webp');
+  }
+  #maison .cp-hero-contact-surface .hero-actions .review-action .crystal-star,
+  #reputation .press .crystal-star {
+    background-image: url('assets/signature-v4/etoile-86.webp');
+  }
+}

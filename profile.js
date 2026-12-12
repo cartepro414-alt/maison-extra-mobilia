@@ -91,7 +91,7 @@
     byId('theme').setAttribute('aria-label', t('theme') + ' · ' + t(theme));
     status.textContent = '';
     byId('share-status').textContent = '';
-    renderAttachment();
+    renderShowroomLinks();
     if (!draft.hidden) renderDraft();
     syncShare();
   }
@@ -123,45 +123,6 @@
   const space = byId('space');
   const prepareLabel = byId('prepare-label');
   const error = byId('project-error');
-  const palette = Object.fromEntries(Object.entries(client.materials).map(([key, values]) => [key, values[0]]));
-  let attachment = null;
-  for (const button of all('[data-material]')) {
-    button.addEventListener('click', () => {
-      const { family, material } = button.dataset;
-      if (palette[family] === material) return;
-      document.querySelector('[data-family="' + family + '"][aria-pressed="true"]').setAttribute('aria-pressed', 'false');
-      button.setAttribute('aria-pressed', 'true');
-      const sample = document.querySelector('[data-board="' + family + '"]');
-      sample.classList.replace(palette[family], material);
-      palette[family] = material;
-      if (!reduced.matches && sample.animate) {
-        sample.getAnimations().forEach(animation => animation.cancel());
-        sample.animate([{ opacity: .52 }, { opacity: 1 }], { duration: lite ? 180 : 280, easing: 'ease-out' });
-      }
-      scheduleAttention();
-    });
-  }
-  function paletteDescription() { return Object.values(attachment).map(t).join(' · '); }
-  function renderAttachment() {
-    const slot = byId('palette-attachment');
-    slot.hidden = !attachment;
-    if (attachment) byId('palette-text').textContent = paletteDescription();
-  }
-  byId('carry').addEventListener('click', () => {
-    attachment = { ...palette };
-    renderAttachment();
-    if (!draft.hidden) renderDraft();
-    byId('project-title').focus({ preventScroll: true });
-    byId('projet').scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' });
-    notify('paletteAdded', byId('carry'));
-  });
-  byId('remove-palette').addEventListener('click', () => {
-    attachment = null;
-    renderAttachment();
-    if (!draft.hidden) renderDraft();
-    byId('prepare').focus({ preventScroll: true });
-    notify('removed');
-  });
   function renderDraft() {
     const values = Object.fromEntries(new FormData(form));
     const localizedSpace = values.space === 'office' ? 'workspace' : values.space;
@@ -171,7 +132,6 @@
       [t('style'), values.style && t(values.style)],
       [t('dimensions'), isolate(values.dimensions.trim())],
       [t('budget'), values.budget && t(values.budget)],
-      [t('board'), attachment && paletteDescription()],
       [t('notes'), isolate(values.notes.trim())]
     ];
     const divider = lang === 'fr' ? ' : ' : ': ';
@@ -222,12 +182,24 @@
   const publishedLocation = new URL(client.publicURL);
   const isPublic = !client.localPreview && location.origin === publishedLocation.origin &&
     location.pathname.startsWith(publishedLocation.pathname);
+  let shareMode = 'legacy';
+  let cardFile;
+  let cardFilePending;
   function syncShare() {
-    const url = urlForLanguage();
+    const card = shareMode === 'card';
+    const header = byId('share-title');
+    header.dataset.i18n = card ? 'shareCard' : shareMode === 'profile' ? 'shareProfile' : 'shareTitle';
+    header.textContent = t(header.dataset.i18n);
     const description = byId('share-description');
-    description.dataset.i18n = isPublic ? 'sharePublic' : 'sharePlanned';
+    description.dataset.i18n = card ? 'shareCardText' : isPublic ? 'sharePublic' : 'sharePlanned';
     description.textContent = t(description.dataset.i18n);
+    byId('profile-share-actions').hidden = card;
+    byId('card-share-actions').hidden = !card;
+    const face = byId('share-face');
+    face.hidden = shareMode === 'profile';
+    const url = urlForLanguage();
     const link = byId('share-url');
+    link.hidden = card;
     link.textContent = url;
     if (isPublic) link.href = url;
     byId('native-share').hidden = !isPublic || !navigator.share || (navigator.canShare && !navigator.canShare({ url }));
@@ -235,6 +207,39 @@
     whatsappShare.hidden = !isPublic;
     if (isPublic) whatsappShare.href = 'https://wa.me/?text=' + encodeURIComponent(client.brand + '\n' + url);
   }
+
+  function prepareCardFile() {
+    const button = byId('native-card-share');
+    if (!(navigator.share && navigator.canShare)) return;
+    if (cardFile) {
+      button.hidden = false;
+      return;
+    }
+    if (cardFilePending) return;
+    cardFilePending = fetch(client.cardBack).then(async response => {
+      if (!response.ok) return;
+      const file = new File([await response.blob()], 'maison-extra-mobilia-verso.webp', { type: 'image/webp' });
+      if (navigator.canShare({ files: [file] })) {
+        cardFile = file;
+        button.hidden = false;
+      }
+    }).catch(() => {
+      // The direct download remains available.
+    }).finally(() => { cardFilePending = null; });
+  }
+  byId('native-card-share').addEventListener('click', async event => {
+    const trigger = event.currentTarget;
+    if (!cardFile || shareMode !== 'card') return;
+    try {
+      await navigator.share({ files: [cardFile] });
+      notify('shareDone', trigger);
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        trigger.hidden = true;
+        byId('download-card-back').focus();
+      }
+    }
+  });
   async function copyText(value, key, trigger) {
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
@@ -260,9 +265,11 @@
   for (const button of all('[data-share]')) {
     button.addEventListener('click', () => {
       shareTrigger = button;
+      shareMode = button.dataset.share || 'legacy';
       syncShare();
       const face = byId('share-face');
-      if (!face.hasAttribute('src')) face.src = client.cardBack;
+      if (!face.hidden && !face.hasAttribute('src')) face.src = client.cardBack;
+      if (shareMode === 'card') prepareCardFile();
       if (!shareDialog.open) shareDialog.showModal();
       stopAttention();
     });
@@ -333,7 +340,7 @@
   function scheduleAttention() {
     clearTimeout(cueTimer);
     if (document.hidden || reduced.matches || held.size || root.classList.contains('cp-busy') ||
-        shareDialog.open || copyDialog.open) return;
+        shareDialog.open || copyDialog.open || byId('edition-dialog').open) return;
     const dockTop = dock.getClientRects().length ? dock.getBoundingClientRect().top : innerHeight;
     if (activeCue && visibleAction(activeCue, dockTop)) return;
     if (activeCue) stopAttention();
@@ -407,12 +414,102 @@
   window.addEventListener('pointerup', releasePointer, { capture: true, passive: true });
   window.addEventListener('pointercancel', releasePointer, { capture: true, passive: true });
   window.addEventListener('blur', () => { held.clear(); busy(); });
-  const inspiration = byId('inspiration');
-  inspiration.addEventListener('toggle', () => {
-    if (!inspiration.open) return;
-    const video = inspiration.querySelector('[data-video-src]');
-    if (video && !video.hasAttribute('src')) video.src = video.dataset.videoSrc;
+  function renderShowroomLinks() {
+    for (const link of all('[data-mem-inquiry]')) {
+      const url = new URL(client.whatsapp);
+      url.searchParams.set('text', t(link.dataset.memInquiry).replace('{name}', t(link.dataset.memName)));
+      link.href = url.href;
+    }
+  }
+
+  const tablist = byId('edition-tabs');
+  const tabs = [...tablist.querySelectorAll('[data-edition-tab]')];
+  const panels = tabs.map(tab => byId(tab.hash.slice(1)));
+  tablist.setAttribute('role', 'tablist');
+  function selectEdition(index, focus = false) {
+    const changing = tabs[index].getAttribute('aria-selected') === 'false';
+    for (const [i, tab] of tabs.entries()) {
+      const active = i === index;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].hidden = !active;
+      panels[i].toggleAttribute('data-transition', active && changing);
+    }
+    if (focus) tabs[index].focus();
+  }
+  for (const [i, tab] of tabs.entries()) {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[i].id);
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', tab.id);
+    panels[i].tabIndex = 0;
+    tab.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      selectEdition(i);
+    });
+    tab.addEventListener('keydown', event => {
+      const direction = root.dir === 'rtl' ? -1 : 1;
+      const next = {
+        ArrowLeft: (i - direction + tabs.length) % tabs.length,
+        ArrowRight: (i + direction + tabs.length) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (next === undefined && event.key !== ' ') return;
+      event.preventDefault();
+      selectEdition(next ?? i, true);
+    });
+  }
+  selectEdition(0);
+  function openShowroomAnchor() {
+    const chapter = tabs.findIndex(tab => tab.hash === location.hash);
+    if (chapter < 0 && !['#inspiration', '#showroom-categories', '#projet'].includes(location.hash)) return;
+    const showroom = byId('inspiration');
+    showroom.open = true;
+    if (chapter >= 0) selectEdition(chapter);
+    if (location.hash === '#projet') byId('projet').scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', openShowroomAnchor);
+  openShowroomAnchor();
+
+  const editionDialog = byId('edition-dialog');
+  const editionPhoto = byId('edition-zoom-image');
+  let editionTrigger;
+  let editionLoad = 0;
+  for (const opener of all('[data-edition-zoom]')) {
+    opener.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !editionDialog.showModal) return;
+      event.preventDefault();
+      editionTrigger = opener;
+      const generation = ++editionLoad;
+      const errorText = byId('edition-zoom-error');
+      errorText.hidden = true;
+      editionPhoto.hidden = true;
+      editionPhoto.alt = t(opener.dataset.editionZoom);
+      byId('edition-dialog-title').textContent = t(opener.dataset.editionTitle);
+      editionDialog.showModal();
+      stopAttention();
+      editionPhoto.src = opener.href;
+      editionPhoto.decode().then(() => {
+        if (generation === editionLoad && editionDialog.open) editionPhoto.hidden = false;
+      }).catch(() => {
+        if (generation === editionLoad && editionDialog.open) errorText.hidden = false;
+      });
+    });
+  }
+  editionDialog.addEventListener('click', event => {
+    if (event.target !== editionDialog) return;
+    const bounds = editionDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) editionDialog.close();
   });
+  editionDialog.addEventListener('close', () => {
+    ++editionLoad;
+    editionTrigger?.focus({preventScroll:true});
+    scheduleAttention();
+  });
+
   const motifs = all('[data-motion]');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {

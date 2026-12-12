@@ -1,0 +1,72 @@
+/* Crystal Living — localized optical surfaces, real independent DOM controls. */
+#inspiration.cp-habitat-studio{--cl-ink:#171717;--cl-sub:#54514a;--cl-paper:#fffdf9;--cl-shell:#f4f1eb;--cl-edge:#d4ccbb;--cl-well:linear-gradient(145deg,#fff 0%,#f6f4ee 60%,#e6e1d6 100%);--cl-shadow:0 5px 0 #b79b51,0 8px 14px #352e1c25,inset 0 0 0 2px #fff9,inset 0 -6px 10px #b6aa9025;--cl-crystal:linear-gradient(150deg,#fff9c3,#ffe14c 34%,#ffd521 61%,#e8ae00 95%);}
+:root[data-theme=noir] #inspiration.cp-habitat-studio{--cl-ink:#f8f6ef;--cl-sub:#d4d2ca;--cl-paper:#23262c;--cl-shell:#181b20;--cl-edge:#565961;--cl-well:linear-gradient(145deg,#40444b,#272a30 62%,#1b1d22);--cl-shadow:0 4px 0 #897033,0 8px 15px #0008,inset 0 0 0 1px #fff2,inset 0 1px 2px #fff3;}
+#inspiration.cp-habitat-studio .signature-gateway{min-height:68px;background-image:linear-gradient(180deg,#ffffff0a,#ffffff00),url('assets/porcelaine.webp');background-size:100% 100%;border:0;isolation:isolate;box-shadow:0 7px 16px #42371422;color:#171717;padding:10px 14px;}
+#inspiration.cp-habitat-studio .signature-gateway .signature-icon-well{width:62px;height:44px;background:transparent;box-shadow:none;border:0;}
+#inspiration.cp-habitat-studio .signature-gateway .signature-icon-well img{width:60px;height:42px;object-fit:contain;filter:drop-shadow(0 3px 2px #26221735);}
+#inspiration.cp-habitat-studio .signature-gateway .signature-trailing{background:#fff;border-radius:50%;padding:5px;box-sizing:content-box;box-shadow:0 2px 4px #26221724;}
+:root[data-theme=noir] #inspiration.cp-habitat-studio .signature-gateway{background-image:linear-gradient(145deg,#41454e,#1c1f24 65%);border:1px solid #a58b3f;color:#fff;box-shadow:0 4px 0 #a58b3f;}
+:root[data-theme=noir] #inspiration.cp-habitat-studio .signature-gateway .signature-trailing{background:#202329;}
+#inspiration.cp-habitat-studio .edition-body{position:relative;isolation:isolate;border:1px solid var(--cl-edge);border-radius:22px;padding:10px;background:var(--cl-shell);box-shadow:0 6px 20px #24221d20,inset 0 0 0 2px #ffffff50;overflow:hidden;}
+#inspiration.cp-habitat-studio .edition-body::before{content:"";position:absolute;inset:0 0 auto 0;height:210px;background:url('assets/crystal-living/facet.svg') top left/170px auto no-repeat;opacity:.9;z-index:-1;pointer-events:none;}
+#inspiration.cp-habitat-studio .signature-editorial{border:0;background:none;padding:26px 9px 18px;text-align:center;}
+#inspiration.cp-habitat-studio .signature-editorial:before{display:none;}
+#inspiration.cp-habitat-studio .signature-editorial .cp-eyebrow{color:var(--cp-gold);text-transform:none;letter-spacing:.05em;}
+#inspiration.cp-habitat-studio .signature-editorial .edition-title{margin:0 auto 9px;color:var(--cl-ink);font-size:clamp(1.38rem,5.5vw,1.75rem);max-width:none;}
+#inspiration.cp-habitat-studio .signature-editorial p:not(.cp-eyebrow){color:var(--cl-sub);font-size:.82rem;}
+#inspiration.cp-habitat-studio .signature-editorial+figure.edition-entrance{margin:0 1px 20px;border:2px solid #dcc271;border-radius:16px;box-shadow:0 4px 0 #a88e45,0 7px 16px #332d232b,inset 0 0 0 1px #fff;}
+#inspiration.cp-habitat-studio .edition-entrance img{aspect-ratio:1.62;}
+#inspiration.cp-habitat-studio .cp-nav-kicker{text-align:center;margin-top:9px;}
+#inspiration.cp-habitat-studio .signature-index{display:flex;align-items:center;gap:10px;justify-content:center;text-align:center;font-size:1.28rem;margin:4px 0 14px;}
+#inspiration.cp-habitat-studio .signature-index:before,#inspiration.cp-habitat-studio .signature-index:after{content:"";height:2px;flex:1;background:linear-gradient(90deg,transparent,#e5b82f);}
+#inspiration.cp-habitat-studio .signature-index:after{transform:scaleX(-1);}
+#inspiration.cp-habitat-studio #edition-tabs.signature-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin:0 1px 20px;}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:122px;padding:7px 7px 11px;background:var(--cl-well);border:1px solid var(--cl-edge);border-radius:17px;box-shadow:var(--cl-shadow);color:var(--cl-ink);overflow:hidden;position:relative;isolation:isolate;}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection::before{display:block;content:"";position:absolute;inset:0;background:url('assets/crystal-living/facet.svg') top left/94px auto no-repeat;opacity:.23;z-index:-1;pointer-events:none;}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection:last-child{grid-column:1/-1;flex-direction:row;min-height:84px;justify-content:center;gap:16px;}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection[aria-selected=true]{background:var(--cl-crystal);color:#171717;border-color:#e1ac00;box-shadow:0 5px 0 #aa7800,0 8px 16px #bb890044,inset 0 0 0 2px #fff9,inset 0 -10px 13px #e69d0040;}
+#inspiration.cp-habitat-studio .signature-selector>.signature-collection[aria-selected=true]::before{opacity:.64;}
+#inspiration.cp-habitat-studio .cp-collection-art,#inspiration.cp-habitat-studio .signature-collection[aria-selected=true] .cp-collection-art{width:100%;height:79px;background:none;border:0;box-shadow:none;display:flex;justify-content:center;align-items:center;}
+#inspiration.cp-habitat-studio .cp-collection-art img{width:100%;height:100%;max-width:155px;object-fit:contain;filter:drop-shadow(0 4px 3px #211d182a);}
+#inspiration.cp-habitat-studio .signature-collection:last-child .cp-collection-art{width:88px;height:68px;}
+#inspiration.cp-habitat-studio .cp-collection-label{font-size:clamp(.77rem,3.2vw,.96rem);font-weight:750;text-align:center;display:block;line-height:1.35;}
+#inspiration.cp-habitat-studio .cp-collection-number,#inspiration.cp-habitat-studio .cp-collection-indicator{display:none;}
+#inspiration.cp-habitat-studio .edition-panel{border:1px solid var(--cl-edge);border-radius:18px;background:var(--cl-paper);box-shadow:0 5px 0 #baa471,0 9px 16px #302a1c19,inset 0 0 0 2px #fff6;}
+#inspiration.cp-habitat-studio .edition-panel .signature-channel{color:var(--cp-gold);font-size:.76rem;padding-top:16px;}
+#inspiration.cp-habitat-studio .cp-collection-heading{padding-top:8px;}
+#inspiration.cp-habitat-studio .edition-image{border:1px solid #d4b765;border-radius:14px;overflow:hidden;box-shadow:0 4px 9px #0002;}
+#inspiration.cp-habitat-studio .edition-detail-card{border:1px solid var(--cl-edge);border-radius:12px;box-shadow:0 3px 0 #b6a27250,0 5px 10px #0001;overflow:hidden;}
+#inspiration.cp-habitat-studio .edition-detail-label{background:var(--cl-well);color:var(--cl-ink);}
+#inspiration.cp-habitat-studio .signature-whatsapp{min-height:60px;background:var(--cl-well);color:var(--cl-ink);border:1px solid var(--cl-edge);border-radius:27px;box-shadow:0 4px 0 #be9524,0 8px 16px #0002,inset 0 0 0 2px #fff7;}
+#inspiration.cp-habitat-studio .signature-whatsapp .signature-brand{background:#128749;fill:#fff;color:white;border-radius:50%;width:36px;height:36px;padding:7px;}
+#inspiration.cp-habitat-studio .signature-whatsapp .signature-trailing{background:var(--cl-crystal);color:#171717;border-radius:50%;width:31px;height:31px;padding:6px;box-shadow:0 2px 0 #bc8b00;}
+/* Project: isometric architectural object and optical frame, no change to form values. */
+#projet.cp-project-studio{--cl-proj-ink:#171717;--cl-proj-sub:#55514a;--cl-proj-paper:#fffdf8;--cl-proj-edge:#d4cbb9;--cl-proj-well:linear-gradient(160deg,#fff,#f4f1e9 70%,#e5dfd2);}
+:root[data-theme=noir] #projet.cp-project-studio{--cl-proj-ink:#f8f6ef;--cl-proj-sub:#d2d2cb;--cl-proj-paper:#21242a;--cl-proj-edge:#575a62;--cl-proj-well:linear-gradient(150deg,#41454b,#282b31 70%,#1c1f24);}
+#projet.cp-project-studio .mem-project-layout{border:1px solid var(--cl-proj-edge);border-radius:21px;background:var(--cl-proj-paper);box-shadow:0 5px 0 #b5a06b,0 9px 18px #29251b20;overflow:hidden;}
+#projet.cp-project-studio .mem-project-head{position:relative;isolation:isolate;text-align:start;padding:20px 15px 21px;background:var(--cl-proj-paper);border-bottom:2px solid #e5bb30;color:var(--cl-proj-ink);}
+#projet.cp-project-studio .mem-project-head::before{content:"";position:absolute;inset:0;background:url('assets/crystal-living/facet.svg') top left/160px auto no-repeat;z-index:-1;opacity:.75;pointer-events:none;}
+#projet.cp-project-studio .cp-project-illustration{float:inline-end;width:45%;max-width:180px;margin:2px 0 8px 8px;}
+#projet.cp-project-studio .cp-project-illustration img{width:100%;height:auto;filter:drop-shadow(0 7px 6px #16191b30);}
+#projet.cp-project-studio .mem-project-head .section-name{color:var(--work-accent);margin:0 0 5px;}
+#projet.cp-project-studio .mem-project-head h2{color:var(--cl-proj-ink);font-size:clamp(1.38rem,5.7vw,1.8rem);margin:8px 0 10px;}
+#projet.cp-project-studio .mem-project-head p:not(.section-name){color:var(--cl-proj-sub);font-size:.83rem;}
+#projet.cp-project-studio .mem-project-head::after{content:"";display:block;clear:both;}
+#projet.cp-project-studio .mem-project-form{background:var(--cl-proj-paper);padding:15px 11px 23px;position:relative;isolation:isolate;}
+#projet.cp-project-studio .mem-project-form::after{content:"";position:absolute;bottom:0;right:0;width:150px;height:100px;background:url('assets/crystal-living/facet.svg') top left/150px auto no-repeat;transform:rotate(180deg);opacity:.6;z-index:-1;pointer-events:none;}
+#projet.cp-project-studio .cp-form-stage{font-size:.83rem;color:var(--work-accent);font-weight:750;}
+#projet.cp-project-studio .fields{gap:15px 9px;}
+#projet.cp-project-studio .fields>.cp-select-field,#projet.cp-project-studio .fields>label{background:var(--cl-proj-well);border:1px solid var(--cl-proj-edge);border-radius:13px;padding:9px 7px 10px;box-shadow:0 4px 0 #b9aa865e,0 6px 9px #0001,inset 0 0 0 1px #fff8;min-width:0;}
+#projet.cp-project-studio .fields>label.wide{grid-column:1/-1;}
+#projet.cp-project-studio .fields label>span:first-child{font-size:.78rem;line-height:1.5;color:var(--cl-proj-ink);}
+#projet.cp-project-studio .cp-field-trigger,#projet.cp-project-studio :is(input,textarea){border:1px solid var(--cl-proj-edge);border-radius:9px;min-height:49px;background:var(--cl-proj-paper);color:var(--cl-proj-ink);box-shadow:inset 0 2px 5px #00000012,0 1px 0 #fff5;}
+#projet.cp-project-studio .cp-field-trigger[data-filled=true]{border-color:#c69c1c;box-shadow:inset 0 1px 3px #0001,0 2px 0 #b99835;}
+#projet.cp-project-studio .cp-field-trigger[aria-invalid=true]{border:2px solid var(--work-error);}
+#projet.cp-project-studio #prepare{background:url('assets/cristal.webp') center/100% 100% no-repeat;color:#171717;border:0;min-height:64px;font-size:1.02rem;box-shadow:0 9px 14px #76530b32;}
+#cp-habitat-picker{border:1px solid #bd9d42;box-shadow:0 0 0 2px #f8e7ac,0 18px 60px #0007;}
+#cp-habitat-picker .cp-picker-head{background:#21242a url('assets/crystal-living/facet.svg') top right/110px auto no-repeat;}
+#cp-habitat-picker .cp-picker-option{background:linear-gradient(160deg,#fff,#f4f0e7);border:1px solid #d5c9af;border-radius:12px;box-shadow:0 3px 0 #bca76c,inset 0 1px 2px #fff;}
+:root[data-theme=noir] #cp-habitat-picker .cp-picker-option{background:linear-gradient(160deg,#41454c,#24272e);color:#fff;border-color:#565960;box-shadow:0 3px 0 #97814c;}
+#cp-habitat-picker .cp-picker-option[aria-pressed=true]{background:linear-gradient(150deg,#fff5ad,#ffdc38 65%,#e7b000);color:#171717;border-color:#ce9c00;box-shadow:0 3px 0 #ad8000;}
+@media(max-width:355px){#inspiration.cp-habitat-studio .edition-body{padding:8px;}#inspiration.cp-habitat-studio .signature-selector>.signature-collection{min-height:112px;}#inspiration.cp-habitat-studio .cp-collection-art{height:67px;}#projet.cp-project-studio .fields{gap:12px 7px;}#projet.cp-project-studio .cp-field-trigger{grid-template-columns:18px minmax(0,1fr) 11px;font-size:.75rem;}}
+@media(prefers-reduced-motion:reduce){#inspiration.cp-habitat-studio *,#projet.cp-project-studio *{animation:none!important;transition:none!important;}}
