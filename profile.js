@@ -261,6 +261,15 @@
   }
   byId('copy-draft').addEventListener('click', event => copyText(requestText.value, 'draftCopied', event.currentTarget));
   byId('copy-phone').addEventListener('click', event => copyText(client.phone, 'phoneCopied', event.currentTarget));
+  byId('share-review-link')?.addEventListener('click', async event => {
+    const trigger = event.currentTarget;
+    const url = document.querySelector('[data-attention="reviewbottom"]').href;
+    if (navigator.share && (!navigator.canShare || navigator.canShare({ url }))) {
+      try { await navigator.share({ title: client.brand, url }); return; }
+      catch (err) { if (err.name === 'AbortError') return; }
+    }
+    await copyText(url, 'shareCopied', trigger);
+  });
   let shareTrigger;
   for (const button of all('[data-share]')) {
     button.addEventListener('click', () => {
@@ -301,72 +310,60 @@
   });
   for (const link of all('[data-vcard]')) link.addEventListener('click', () => notify('vcardSaved', link));
 
-  // One directional cue at a time. A group is silenced for this visit after its action is used.
+  // Smart Attention: contextual, single finite cue, no tracking or network.
+  for (const [selector,id] of [
+    ['.settings [data-share]', 'sharetop'], ['[data-share="profile"]', 'shareprofile'],
+    ['[data-share="card"]', 'sharecard'], ['#inspiration > summary', 'showroom'],
+    ['.dock-whatsapp', 'whatsappdock']
+  ]) { const el = document.querySelector(selector); if (el) el.dataset.attention = id; }
   const attention = all('[data-attention]');
   const byAttention = Object.fromEntries(attention.map(el => [el.dataset.attention, el]));
   const priorities = [
-    { group: 'save', ids: ['save'] },
-    { group: 'review', ids: ['reviewbottom'] },
-    { group: 'save', ids: ['savehero'] },
-    { group: 'review', ids: ['reviewhero'] },
-    { group: 'call', ids: ['callhero', 'call'] },
-    { group: 'whatsapp', ids: ['whatsapphero', 'whatsapp'] }
+    { group: 'save', ids: ['savehero','save'] },
+    { group: 'review', ids: ['reviewbottom','reviewhero'] },
+    { group: 'share', ids: ['shareprofile','sharetop'] },
+    { group: 'card', ids: ['sharecard'] },
+    { group: 'project', ids: ['prepare'] },
+    { group: 'showroom', ids: ['showroom'] },
+    { group: 'whatsapp', ids: ['whatsapphero','whatsapp','whatsappdock'] }
   ];
   const dock = document.querySelector('.dock');
-  const used = new Set();
-  const lastForCue = new Map();
-  const held = new Set();
-  const cueDuration = 1800;
-  const repeatDelay = 20000;
-  const spacing = 3350;
-  const settle = 1250;
-  let cueTimer, clearCueTimer, activeCue;
-  let lastCue = -Infinity;
+  const used = new Set(), lastForCue = new Map(), held = new Set();
+  const cueDuration = 2400, repeatDelay = 22000, spacing = 4700, settle = 1250;
+  let cueTimer, clearCueTimer, activeCue, lastCue = -Infinity;
   let idleAt = performance.now() + settle;
-
   function stopAttention() {
-    clearTimeout(cueTimer);
-    clearTimeout(clearCueTimer);
+    clearTimeout(cueTimer); clearTimeout(clearCueTimer);
     if (activeCue) delete activeCue.dataset.lightSignal;
     activeCue = null;
   }
   function visibleAction(el, dockTop) {
     if (!el || !el.getClientRects().length || el.matches(':disabled') || el.closest('[hidden]')) return false;
+    if (el.dataset.attention === 'showroom' && el.parentElement.open) return false;
     const rect = el.getBoundingClientRect();
     const bottom = dock.contains(el) ? innerHeight : dockTop;
     return rect.top >= 2 && rect.bottom <= bottom - 2;
   }
-
   function scheduleAttention() {
     clearTimeout(cueTimer);
-    if (document.hidden || reduced.matches || held.size || root.classList.contains('cp-busy') ||
-        shareDialog.open || copyDialog.open || byId('edition-dialog').open) return;
+    if (document.hidden || reduced.matches || navigator.connection?.saveData || held.size || root.classList.contains('cp-busy') || document.querySelector('dialog[open]')) { stopAttention(); return; }
     const dockTop = dock.getClientRects().length ? dock.getBoundingClientRect().top : innerHeight;
     if (activeCue && visibleAction(activeCue, dockTop)) return;
     if (activeCue) stopAttention();
-
+    const now = performance.now();
     let next;
     for (const { group, ids } of priorities) {
       if (used.has(group)) continue;
-      const el = ids.map(id => byAttention[id]).find(candidate =>
-        candidate !== document.activeElement && visibleAction(candidate, dockTop));
+      const el = ids.map(id => byAttention[id]).find(candidate => candidate !== document.activeElement && visibleAction(candidate, dockTop));
       if (!el) continue;
-      const id = el.dataset.attention;
-      // Hero/dock duplicates share a cadence. The final invitation has its own context.
-      const cycle = ['reviewbottom', 'save', 'savehero'].includes(id) ? id : group;
-      const due = Math.max(idleAt, lastCue + spacing, (lastForCue.get(cycle) ?? -Infinity) + repeatDelay);
-      if (!next || due < next.due) next = { el, due, cycle };
+      const due = Math.max(idleAt, lastCue + spacing, (lastForCue.get(group) ?? -Infinity) + repeatDelay);
+      const rank = dock.contains(el) ? 1 : 0;
+      if (!next || due < next.due || (due === next.due && rank < next.rank)) next = { el, due, group, rank };
     }
     if (!next) return;
-    const now = performance.now();
-    if (next.due > now) {
-      cueTimer = setTimeout(scheduleAttention, Math.ceil(next.due - now));
-      return;
-    }
-    activeCue = next.el;
-    lastForCue.set(next.cycle, now);
-    lastCue = now;
-    activeCue.dataset.lightSignal = '';
+    if (next.due > now) { cueTimer = setTimeout(scheduleAttention, Math.ceil(next.due - now)); return; }
+    activeCue = next.el; lastForCue.set(next.group, now); lastCue = now;
+    activeCue.dataset.lightSignal = next.group;
     clearCueTimer = setTimeout(() => { stopAttention(); scheduleAttention(); }, cueDuration);
   }
 
@@ -395,7 +392,8 @@
     light.className = 'signal-light';
     light.setAttribute('aria-hidden', 'true');
     el.append(light);
-    el.addEventListener('click', () => actionUsed(group));
+    if (group === 'project') form.addEventListener('submit', () => { if (space.value) actionUsed(group); });
+    else el.addEventListener('click', () => actionUsed(group));
   }
   for (const el of all('[data-contact-action]')) {
     el.addEventListener('click', () => actionUsed(el.dataset.contactAction));
@@ -404,6 +402,8 @@
     const cueObserver = new IntersectionObserver(scheduleAttention, { threshold: [0, .97, 1] });
     for (const id of Object.keys(cueGroups)) if (byAttention[id]) cueObserver.observe(byAttention[id]);
   }
+  document.addEventListener('close', scheduleAttention, true);
+  document.addEventListener('focusin', () => { stopAttention(); scheduleAttention(); });
   document.addEventListener('pointerdown', event => {
     held.add(event.pointerId);
     busy();
