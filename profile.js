@@ -329,11 +329,16 @@
   ];
   const dock = document.querySelector('.dock');
   const used = new Set(), lastForCue = new Map(), held = new Set();
-  const cueDuration = 2400, repeatDelay = 22000, spacing = 4700, settle = 1250;
+  const cueDuration = 3600, repeatDelay = 6500, spacing = 4000, settle = 220;
   let cueTimer, clearCueTimer, activeCue, lastCue = -Infinity;
   let idleAt = performance.now() + settle;
-  function stopAttention() {
+  function stopAttention(interrupted = false) {
     clearTimeout(cueTimer); clearTimeout(clearCueTimer);
+    if (activeCue && interrupted) {
+      // A scroll interruption must not leave the next visible section waiting for a full cycle.
+      if (performance.now() - lastCue < 900) lastForCue.delete(activeCue.dataset.lightSignal);
+      lastCue = -Infinity;
+    }
     if (activeCue) delete activeCue.dataset.lightSignal;
     activeCue = null;
   }
@@ -342,14 +347,14 @@
     if (el.dataset.attention === 'showroom' && el.parentElement.open) return false;
     const rect = el.getBoundingClientRect();
     const bottom = dock.contains(el) ? innerHeight : dockTop;
-    return rect.top >= 2 && rect.bottom <= bottom - 2;
+    return Math.min(rect.bottom, bottom - 2) - Math.max(rect.top, 2) >= rect.height * .90;
   }
   function scheduleAttention() {
     clearTimeout(cueTimer);
     if (document.hidden || reduced.matches || navigator.connection?.saveData || held.size || root.classList.contains('cp-busy') || document.querySelector('dialog[open]')) { stopAttention(); return; }
     const dockTop = dock.getClientRects().length ? dock.getBoundingClientRect().top : innerHeight;
     if (activeCue && visibleAction(activeCue, dockTop)) return;
-    if (activeCue) stopAttention();
+    if (activeCue) stopAttention(true);
     const now = performance.now();
     let next;
     for (const { group, ids } of priorities) {
@@ -358,7 +363,10 @@
       if (!el) continue;
       const due = Math.max(idleAt, lastCue + spacing, (lastForCue.get(group) ?? -Infinity) + repeatDelay);
       const rank = dock.contains(el) ? 1 : 0;
-      if (!next || due < next.due || (due === next.due && rank < next.rank)) next = { el, due, group, rank };
+      // Prefer visible contextual actions when ready; rotate among them by last use.
+      const ready = due <= now;
+      const previous = lastForCue.get(group) ?? -Infinity;
+      if (!next || (ready && !next.ready) || (ready && next.ready && (rank < next.rank || (rank === next.rank && previous < next.previous))) || (!ready && !next.ready && due < next.due)) next = { el, due, group, rank, ready, previous };
     }
     if (!next) return;
     if (next.due > now) { cueTimer = setTimeout(scheduleAttention, Math.ceil(next.due - now)); return; }
@@ -370,7 +378,7 @@
   function busy() {
     root.classList.add('cp-busy');
     idleAt = performance.now() + settle;
-    stopAttention();
+    stopAttention(true);
     clearTimeout(busyTimer);
     busyTimer = setTimeout(() => {
       root.classList.remove('cp-busy');
@@ -399,7 +407,7 @@
     el.addEventListener('click', () => actionUsed(el.dataset.contactAction));
   }
   if ('IntersectionObserver' in window) {
-    const cueObserver = new IntersectionObserver(scheduleAttention, { threshold: [0, .97, 1] });
+    const cueObserver = new IntersectionObserver(scheduleAttention, { threshold: [0, .9, 1] });
     for (const id of Object.keys(cueGroups)) if (byAttention[id]) cueObserver.observe(byAttention[id]);
   }
   document.addEventListener('close', scheduleAttention, true);
