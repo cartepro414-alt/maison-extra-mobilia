@@ -379,19 +379,21 @@ dialog button.tool { min-inline-size:44px; }
 [data-motion] { animation-play-state:paused; }
 [data-ready] [data-motion][data-visible=true] { animation-play-state:running; }
 .cp-busy [data-motion],.cp-hidden [data-motion] { animation-play-state:paused !important; }
-/* Smart Attention: only compositor-friendly opacity and transform animations. */
-.signal-light { position:absolute; inset:0; border-radius:inherit; pointer-events:none; overflow:hidden; opacity:0; z-index:2; }
+/* Smart Attention: radiant optical ring, static shadow raster, opacity-only pulse. */
+.signal-light { position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; z-index:2; }
 [data-light-signal] > .signal-light { opacity:1; }
-[data-light-signal] > .signal-light::before { content:""; position:absolute; inset:1px; border-radius:inherit; box-shadow:inset 0 0 8px 2px var(--signal,#ffdc38), inset 0 0 1px 1px #fff9e6; opacity:0; animation:cp-attention-breathe 2.4s ease-in-out both; }
-[data-light-signal] > .signal-light::after { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,#fff8db72 50%,transparent 70%); animation:glint 1.6s .25s ease both; }
-[data-light-signal="whatsapp"] { --signal:#25d366; }
-[data-light-signal="card"],[data-light-signal="showroom"] { --signal:#fff3ce; }
-[data-light-signal="review"] .crystal-star { animation:cp-attention-star 2.4s ease-in-out both; }
-[data-light-signal="project"] > .signal-light::after { background:linear-gradient(110deg,transparent 28%,#fff7bba0 50%,transparent 72%); }
-@keyframes cp-attention-breathe { 0%,100% {opacity:0} 45%,60% {opacity:.85} }
-@keyframes cp-attention-star { 0%,100% {opacity:1;transform:scale(1)} 50% {opacity:.85;transform:scale(1.12)} }
+[data-light-signal] > .signal-light::before { content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:0 0 0 1.5px var(--signal-core,#fff4b0),0 0 9px 3px var(--signal,#ffdc38),0 0 19px 5px var(--signal-halo,#ffca3975),inset 0 0 0 2px var(--signal-core,#fff4b0),inset 0 0 10px 2px var(--signal-halo,#ffca3975); opacity:0; animation:cp-radiant-breathe 3.6s ease-in-out both; }
+[data-light-signal] > .signal-light::after { content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(115deg,transparent 12%,#fffbe900 27%,#fffbed8f 43%,transparent 57%),radial-gradient(ellipse at 12% 8%,#fffdf2c9 0,transparent 33%); opacity:0; animation:cp-radiant-reflection 3.6s ease-in-out both; }
+:root[data-theme=ivoire] [data-light-signal="save"],:root[data-theme=ivoire] [data-light-signal="review"],:root[data-theme=ivoire] [data-light-signal="project"] { --signal:#e6a700; --signal-halo:#efa90090; }
+[data-light-signal="whatsapp"] { --signal:#25d366; --signal-core:#d4ffe0; --signal-halo:#25d36680; }
+[data-light-signal="card"],[data-light-signal="showroom"],[data-light-signal="share"] { --signal:#ffe78b; --signal-core:#fffdf4; --signal-halo:#ffdb6685; }
+[data-light-signal="review"] .crystal-star { animation:cp-attention-star 3.6s ease-in-out both; }
+[data-light-signal="project"] > .signal-light::after { background:linear-gradient(110deg,transparent 15%,#fff7bb9c 42%,transparent 62%); }
+@keyframes cp-radiant-breathe { 0%,100% {opacity:0} 13%,43% {opacity:1} 58% {opacity:.36} 76%,87% {opacity:1} }
+@keyframes cp-radiant-reflection { 0%,100% {opacity:0} 24%,38%,79% {opacity:.46} 56% {opacity:.12} }
+@keyframes cp-attention-star { 0%,100% {opacity:1;transform:scale(1)} 26%,80% {opacity:1;transform:scale(1.14)} 56% {opacity:1;transform:scale(1)} }
 .reputation .review-share-link { margin-block-start:8px; font-size:.8rem; min-block-size:44px; }
-@media (forced-colors:active), (prefers-reduced-motion:reduce) { .signal-light { display:none !important; } }
+@media (forced-colors:active), (prefers-reduced-motion:reduce) { .signal-light { display:none !important; } [data-light-signal="review"] .crystal-star { animation:none !important; } }
 @keyframes glint { 0% { transform:translateX(-110%); opacity:0; } 45% { opacity:.7; } 100% { transform:translateX(110%); opacity:0; } }
 #panel-transition { pointer-events:none; position:fixed; z-index:11; inset:0; visibility:hidden; }
 #panel-transition.active { visibility:visible; }
