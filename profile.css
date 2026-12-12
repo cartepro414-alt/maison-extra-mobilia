@@ -379,9 +379,19 @@ dialog button.tool { min-inline-size:44px; }
 [data-motion] { animation-play-state:paused; }
 [data-ready] [data-motion][data-visible=true] { animation-play-state:running; }
 .cp-busy [data-motion],.cp-hidden [data-motion] { animation-play-state:paused !important; }
-[data-light-signal] { overflow:hidden; }
-.signal-light { position:absolute; inset:0; pointer-events:none; }
-[data-light-signal] > .signal-light::after { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 22%,#ffefba72,transparent 70%); animation:glint 1.3s ease both; }
+/* Smart Attention: only compositor-friendly opacity and transform animations. */
+.signal-light { position:absolute; inset:0; border-radius:inherit; pointer-events:none; overflow:hidden; opacity:0; z-index:2; }
+[data-light-signal] > .signal-light { opacity:1; }
+[data-light-signal] > .signal-light::before { content:""; position:absolute; inset:1px; border-radius:inherit; box-shadow:inset 0 0 8px 2px var(--signal,#ffdc38), inset 0 0 1px 1px #fff9e6; opacity:0; animation:cp-attention-breathe 2.4s ease-in-out both; }
+[data-light-signal] > .signal-light::after { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,#fff8db72 50%,transparent 70%); animation:glint 1.6s .25s ease both; }
+[data-light-signal="whatsapp"] { --signal:#25d366; }
+[data-light-signal="card"],[data-light-signal="showroom"] { --signal:#fff3ce; }
+[data-light-signal="review"] .crystal-star { animation:cp-attention-star 2.4s ease-in-out both; }
+[data-light-signal="project"] > .signal-light::after { background:linear-gradient(110deg,transparent 28%,#fff7bba0 50%,transparent 72%); }
+@keyframes cp-attention-breathe { 0%,100% {opacity:0} 45%,60% {opacity:.85} }
+@keyframes cp-attention-star { 0%,100% {opacity:1;transform:scale(1)} 50% {opacity:.85;transform:scale(1.12)} }
+.reputation .review-share-link { margin-block-start:8px; font-size:.8rem; min-block-size:44px; }
+@media (forced-colors:active), (prefers-reduced-motion:reduce) { .signal-light { display:none !important; } }
 @keyframes glint { 0% { transform:translateX(-110%); opacity:0; } 45% { opacity:.7; } 100% { transform:translateX(110%); opacity:0; } }
 #panel-transition { pointer-events:none; position:fixed; z-index:11; inset:0; visibility:hidden; }
 #panel-transition.active { visibility:visible; }
